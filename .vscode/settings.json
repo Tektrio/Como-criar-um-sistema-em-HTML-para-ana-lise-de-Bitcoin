@@ -1,0 +1,6 @@
+{
+  "snyk.advanced.autoSelectOrganization": true,
+  "gitlens.ai.largePromptWarningThreshold": 80000,
+  "editor.maxTokenizationLineLength": 80000,
+  "editor.experimental.asyncTokenizationVerification": true
+}

@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitcoin Analyzer Pro - Gerador de Licenças</title>
+  <style>
+    :root {
+      --bg: #0a0e14;
+      --bg2: #0f1419;
+      --bg3: #151b23;
+      --border: rgba(255,255,255,0.08);
+      --text: #c5cdd9;
+      --text-dim: #6b7280;
+      --primary: #0066ff;
+      --cyan: #00e5ff;
+      --green: #00ff88;
+      --yellow: #ffd600;
+      --red: #ff3b5c;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    .header h1 {
+      font-size: 1.5rem;
+      color: var(--cyan);
+      margin-bottom: 0.25rem;
+    }
+    .header p {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+    .header .badge {
+      display: inline-block;
+      padding: 0.2rem 0.75rem;
+      background: rgba(255,59,92,0.15);
+      border: 1px solid rgba(255,59,92,0.3);
+      border-radius: 999px;
+      font-size: 0.7rem;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Form */
+    .form-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .form-group {
+      flex: 1;
+      min-width: 120px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-bottom: 0.35rem;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+    }
+    select:focus, input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--primary));
+      color: #000;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: var(--bg3); }
+    .btn-danger {
+      background: rgba(255,59,92,0.15);
+      border: 1px solid rgba(255,59,92,0.3);
+      color: var(--red);
+    }
+    .btn-danger:hover { background: rgba(255,59,92,0.25); }
+    .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.75rem; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    th {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      background: var(--bg3);
+      color: var(--text-dim);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .key-cell {
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      color: var(--cyan);
+      cursor: pointer;
+      user-select: all;
+    }
+    .key-cell:hover { color: var(--green); }
+
+    .plan-badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .plan-7d { background: rgba(255,214,0,0.15); color: var(--yellow); }
+    .plan-1m { background: rgba(0,102,255,0.15); color: var(--primary); }
+    .plan-1a { background: rgba(0,255,136,0.15); color: var(--green); }
+
+    .status-active { color: var(--green); }
+    .status-expired { color: var(--red); }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .stat-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .stat-card .value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+    }
+    .stat-card .label {
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      margin-top: 0.25rem;
+    }
+
+    /* Actions */
+    .actions-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--bg2);
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      color: var(--green);
+      font-size: 0.8rem;
+      z-index: 1000;
+      animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 1.5rem 0;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      body { padding: 1rem; }
+      .form-row { flex-direction: column; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="badge">⚠️ PAINEL ADMINISTRATIVO - NÃO COMPARTILHE</div>
+      <h1>🔑 Gerador de Licenças</h1>
+      <p>Bitcoin Analyzer Pro · Painel de Administração · Por Luiz Lopes</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="stats">
+      <div class="stat-card">
+        <div class="value" style="color: var(--cyan)" id="stat-total">0</div>
+        <div class="label">Total Geradas</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" style="color: var(--yellow)" id="stat-7d">0</div>
+        <div class="label">7 Dias</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" style="color: var(--primary)" id="stat-1m">0</div>
+        <div class="label">1 Mês</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" style="color: var(--green)" id="stat-1a">0</div>
+        <div class="label">1 Ano</div>
+      </div>
+      <div class="stat-card">
+        <div class="value status-active" id="stat-active">0</div>
+        <div class="label">Ativas</div>
+      </div>
+      <div class="stat-card">
+        <div class="value status-expired" id="stat-expired">0</div>
+        <div class="label">Expiradas</div>
+      </div>
+    </div>
+
+    <!-- Generate Keys -->
+    <div class="card">
+      <h2>⚡ Gerar Novas Chaves</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Plano</label>
+          <select id="plan">
+            <option value="7D">7 Dias</option>
+            <option value="1M">1 Mês</option>
+            <option value="1A" selected>1 Ano</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantidade</label>
+          <input type="number" id="quantity" value="5" min="1" max="100">
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end;">
+          <button class="btn btn-primary" onclick="generateKeys()" style="width:100%">
+            🔑 Gerar Chaves
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Generate -->
+      <div class="actions-row" style="margin-top:0.5rem;">
+        <button class="btn btn-outline btn-sm" onclick="quickGenerate('7D', 1)">+1 (7D)</button>
+        <button class="btn btn-outline btn-sm" onclick="quickGenerate('1M', 1)">+1 (1M)</button>
+        <button class="btn btn-outline btn-sm" onclick="quickGenerate('1A', 1)">+1 (1A)</button>
+        <button class="btn btn-outline btn-sm" onclick="quickGenerate('7D', 5)">+5 (7D)</button>
+        <button class="btn btn-outline btn-sm" onclick="quickGenerate('1M', 5)">+5 (1M)</button>
+        <button class="btn btn-outline btn-sm" onclick="quickGenerate('1A', 5)">+5 (1A)</button>
+      </div>
+    </div>
+
+    <!-- Keys Table -->
+    <div class="card">
+      <h2>📋 Chaves Geradas</h2>
+      
+      <div class="actions-row" style="margin-bottom:1rem;">
+        <button class="btn btn-outline btn-sm" onclick="copyAllKeys()">📋 Copiar Todas</button>
+        <button class="btn btn-outline btn-sm" onclick="copyActiveKeys()">📋 Copiar Ativas</button>
+        <button class="btn btn-outline btn-sm" onclick="exportKeys()">💾 Exportar JSON</button>
+        <button class="btn btn-outline btn-sm" onclick="exportCSV()">📊 Exportar CSV</button>
+        <button class="btn btn-outline btn-sm" onclick="importKeys()">📂 Importar</button>
+        <button class="btn btn-danger btn-sm" onclick="clearAllKeys()">🗑️ Limpar Todas</button>
+      </div>
+
+      <!-- Filter -->
+      <div class="form-row" style="margin-bottom:0.5rem;">
+        <div class="form-group">
+          <label>Filtrar por Plano</label>
+          <select id="filter-plan" onchange="renderTable()">
+            <option value="all">Todos</option>
+            <option value="7D">7 Dias</option>
+            <option value="1M">1 Mês</option>
+            <option value="1A">1 Ano</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Filtrar por Status</label>
+          <select id="filter-status" onchange="renderTable()">
+            <option value="all">Todos</option>
+            <option value="active">Ativas</option>
+            <option value="expired">Expiradas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Chave</th>
+              <th>Plano</th>
+              <th>Criada em</th>
+              <th>Expira em</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="keys-table"></tbody>
+        </table>
+      </div>
+      <p id="table-info" style="font-size:0.7rem;color:var(--text-dim);margin-top:0.75rem;"></p>
+    </div>
+
+    <!-- Import Hidden Input -->
+    <input type="file" id="import-file" accept=".json" style="display:none" onchange="handleImport(event)">
+
+    <!-- Footer -->
+    <div class="footer">
+      Bitcoin Analyzer Pro · Gerador de Licenças · Criado por Luiz Lopes · v3.1<br>
+      <span style="color:var(--red);">⚠️ Este arquivo é CONFIDENCIAL. Não compartilhe com clientes.</span>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // License Key Generator - Standalone
+    // ============================================================
+
+    const STORAGE_KEY = 'btc-license-keys';
+
+    // Load keys from localStorage
+    function loadKeys() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    // Save keys to localStorage
+    function saveKeys(keys) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(keys));
+    }
+
+    // Generate a single license key
+    function generateSingleKey(plan) {
+      const now = Date.now();
+      let expiresAt;
+
+      switch (plan) {
+        case '7D': expiresAt = now + 7 * 24 * 60 * 60 * 1000; break;
+        case '1M': expiresAt = now + 30 * 24 * 60 * 60 * 1000; break;
+        case '1A': expiresAt = now + 365 * 24 * 60 * 60 * 1000; break;
+        default: expiresAt = now + 30 * 24 * 60 * 60 * 1000;
+      }
+
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let hash = '';
+      for (let i = 0; i < 6; i++) {
+        hash += chars[Math.floor(Math.random() * chars.length)];
+      }
+
+      const expiryHex = expiresAt.toString(16).toUpperCase();
+      const key = `BTC-${plan}-${hash}-${expiryHex}`;
+
+      return {
+        key,
+        plan,
+        createdAt: now,
+        expiresAt,
+        used: false,
+        note: '',
+      };
+    }
+
+    // Generate multiple keys
+    function generateKeys() {
+      const plan = document.getElementById('plan').value;
+      const quantity = parseInt(document.getElementById('quantity').value) || 1;
+      const clamped = Math.min(Math.max(quantity, 1), 100);
+
+      const keys = loadKeys();
+      const newKeys = [];
+
+      for (let i = 0; i < clamped; i++) {
+        const keyObj = generateSingleKey(plan);
+        keys.push(keyObj);
+        newKeys.push(keyObj);
+      }
+
+      saveKeys(keys);
+      renderTable();
+      updateStats();
+      showToast(`${clamped} chave(s) ${plan} gerada(s) com sucesso!`);
+    }
+
+    // Quick generate
+    function quickGenerate(plan, qty) {
+      const keys = loadKeys();
+      for (let i = 0; i < qty; i++) {
+        keys.push(generateSingleKey(plan));
+      }
+      saveKeys(keys);
+      renderTable();
+      updateStats();
+      showToast(`${qty} chave(s) ${plan} gerada(s)!`);
+    }
+
+    // Render table
+    function renderTable() {
+      const keys = loadKeys();
+      const filterPlan = document.getElementById('filter-plan').value;
+      const filterStatus = document.getElementById('filter-status').value;
+      const now = Date.now();
+
+      let filtered = keys;
+      if (filterPlan !== 'all') {
+        filtered = filtered.filter(k => k.plan === filterPlan);
+      }
+      if (filterStatus === 'active') {
+        filtered = filtered.filter(k => k.expiresAt > now);
+      } else if (filterStatus === 'expired') {
+        filtered = filtered.filter(k => k.expiresAt <= now);
+      }
+
+      // Sort by creation date (newest first)
+      filtered.sort((a, b) => b.createdAt - a.createdAt);
+
+      const tbody = document.getElementById('keys-table');
+      tbody.innerHTML = '';
+
+      filtered.forEach((k, i) => {
+        const isExpired = k.expiresAt <= now;
+        const planClass = k.plan === '7D' ? 'plan-7d' : k.plan === '1M' ? 'plan-1m' : 'plan-1a';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="color:var(--text-dim)">${i + 1}</td>
+          <td class="key-cell" onclick="copyKey('${k.key}')" title="Clique para copiar">${k.key}</td>
+          <td><span class="plan-badge ${planClass}">${k.plan === '7D' ? '7 Dias' : k.plan === '1M' ? '1 Mês' : '1 Ano'}</span></td>
+          <td style="color:var(--text-dim)">${formatDate(k.createdAt)}</td>
+          <td style="color:${isExpired ? 'var(--red)' : 'var(--text-dim)'}">${formatDate(k.expiresAt)}</td>
+          <td class="${isExpired ? 'status-expired' : 'status-active'}">${isExpired ? '⛔ Expirada' : '✅ Ativa'}</td>
+          <td>
+            <button class="btn btn-outline btn-sm" onclick="copyKey('${k.key}')" style="padding:0.2rem 0.5rem;font-size:0.7rem;">📋</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteKey('${k.key}')" style="padding:0.2rem 0.5rem;font-size:0.7rem;">🗑️</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('table-info').textContent = 
+        `Mostrando ${filtered.length} de ${keys.length} chaves | Filtro: ${filterPlan === 'all' ? 'Todos os planos' : filterPlan} | ${filterStatus === 'all' ? 'Todos os status' : filterStatus === 'active' ? 'Ativas' : 'Expiradas'}`;
+    }
+
+    // Update stats
+    function updateStats() {
+      const keys = loadKeys();
+      const now = Date.now();
+
+      document.getElementById('stat-total').textContent = keys.length;
+      document.getElementById('stat-7d').textContent = keys.filter(k => k.plan === '7D').length;
+      document.getElementById('stat-1m').textContent = keys.filter(k => k.plan === '1M').length;
+      document.getElementById('stat-1a').textContent = keys.filter(k => k.plan === '1A').length;
+      document.getElementById('stat-active').textContent = keys.filter(k => k.expiresAt > now).length;
+      document.getElementById('stat-expired').textContent = keys.filter(k => k.expiresAt <= now).length;
+    }
+
+    // Copy single key
+    function copyKey(key) {
+      navigator.clipboard.writeText(key).then(() => {
+        showToast('Chave copiada: ' + key);
+      });
+    }
+
+    // Copy all keys
+    function copyAllKeys() {
+      const keys = loadKeys();
+      const text = keys.map(k => k.key).join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`${keys.length} chaves copiadas!`);
+      });
+    }
+
+    // Copy only active keys
+    function copyActiveKeys() {
+      const keys = loadKeys();
+      const now = Date.now();
+      const active = keys.filter(k => k.expiresAt > now);
+      const text = active.map(k => k.key).join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`${active.length} chaves ativas copiadas!`);
+      });
+    }
+
+    // Export keys as JSON
+    function exportKeys() {
+      const keys = loadKeys();
+      const data = {
+        app: 'Bitcoin Analyzer Pro - License Manager',
+        author: 'Luiz Lopes',
+        exportedAt: new Date().toISOString(),
+        totalKeys: keys.length,
+        keys: keys,
+      };
+      downloadFile(
+        JSON.stringify(data, null, 2),
+        `btc-licenses-${new Date().toISOString().slice(0,10)}.json`,
+        'application/json'
+      );
+      showToast('Chaves exportadas em JSON!');
+    }
+
+    // Export as CSV
+    function exportCSV() {
+      const keys = loadKeys();
+      const now = Date.now();
+      let csv = 'Chave,Plano,Criada Em,Expira Em,Status\n';
+      keys.forEach(k => {
+        const status = k.expiresAt > now ? 'Ativa' : 'Expirada';
+        csv += `${k.key},${k.plan},${formatDate(k.createdAt)},${formatDate(k.expiresAt)},${status}\n`;
+      });
+      downloadFile(csv, `btc-licenses-${new Date().toISOString().slice(0,10)}.csv`, 'text/csv');
+      showToast('Chaves exportadas em CSV!');
+    }
+
+    // Import keys
+    function importKeys() {
+      document.getElementById('import-file').click();
+    }
+
+    function handleImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          const importedKeys = data.keys || data;
+          if (!Array.isArray(importedKeys)) throw new Error('Formato inválido');
+
+          const existing = loadKeys();
+          const existingSet = new Set(existing.map(k => k.key));
+          let added = 0;
+
+          importedKeys.forEach(k => {
+            if (k.key && !existingSet.has(k.key)) {
+              existing.push(k);
+              added++;
+            }
+          });
+
+          saveKeys(existing);
+          renderTable();
+          updateStats();
+          showToast(`${added} chave(s) importada(s)! (${importedKeys.length - added} duplicadas ignoradas)`);
+        } catch (err) {
+          showToast('Erro ao importar: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // Delete single key
+    function deleteKey(key) {
+      if (!confirm('Deletar esta chave?\n' + key)) return;
+      const keys = loadKeys().filter(k => k.key !== key);
+      saveKeys(keys);
+      renderTable();
+      updateStats();
+      showToast('Chave deletada');
+    }
+
+    // Clear all keys
+    function clearAllKeys() {
+      if (!confirm('⚠️ ATENÇÃO: Isso irá deletar TODAS as chaves!\n\nTem certeza? Esta ação não pode ser desfeita.')) return;
+      if (!confirm('Última confirmação: deletar todas as ' + loadKeys().length + ' chaves?')) return;
+      saveKeys([]);
+      renderTable();
+      updateStats();
+      showToast('Todas as chaves foram deletadas');
+    }
+
+    // Helpers
+    function formatDate(ts) {
+      return new Date(ts).toLocaleDateString('pt-BR', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit',
+      });
+    }
+
+    function downloadFile(content, filename, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      let toast = document.getElementById('toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        toast.className = 'toast';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.style.display = 'block';
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+
+    // Initialize
+    renderTable();
+    updateStats();
+  </script>
+</body>
+</html>
